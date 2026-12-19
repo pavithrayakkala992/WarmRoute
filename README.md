@@ -1,4 +1,4 @@
-# WarmRoute — Winter relief coordination
+﻿# WarmRoute â€” Winter relief coordination
 
 WarmRoute connects donation collection points, shelters and volunteers so winter essentials can be matched and delivered with less coordination overhead.
 
@@ -7,7 +7,7 @@ WarmRoute connects donation collection points, shelters and volunteers so winter
 - Donation inventory registration (blankets, jackets, woollen caps, gloves and socks).
 - Shelter requests with Critical / High / Medium / Low urgency.
 - Explainable matching: urgency-first; exact same-area matches get a proximity preference. Other locations are explicitly flagged for volunteer confirmation; the app does not invent road distances.
-- Volunteer pickup workflow: Open → Claimed → Picked up → Delivered.
+- Volunteer pickup workflow: Open â†’ Claimed â†’ Picked up â†’ Delivered.
 - Atomic SQLite transactions and conditional stock checks prevent two volunteers from claiming the same task or claiming more stock than is available.
 - Impact dashboard, persistent local SQLite database, seeded demo data.
 
@@ -53,16 +53,12 @@ sam build --template-file template.yaml
 - Location matching is intentionally conservative. It only treats identical location strings as same-area; this is not a road-distance calculation.
 - No personal data is required beyond a demo volunteer name.
 
-## AI/tool disclosure
-
-For the submission, accurately disclose any AI coding or writing assistance used, what it helped with, and what you personally reviewed, tested and changed. Do not claim services were deployed unless you actually deploy and verify them.
-
 ## Verification status
 
 The following checks have been completed:
 
 - Local application workflow manually tested, including matching, volunteer pickup, and delivery.
-- Automated test: `python -m unittest test_app.py -v` — 1 test passed.
+- Automated test: `python -m unittest test_app.py -v` â€” 1 test passed.
 - SAM template validation passed using `sam validate --lint`.
 - SAM build completed successfully with boto3 packaged.
 - Built Lambda health endpoint tested locally and returned HTTP 200.
@@ -72,3 +68,4 @@ The DynamoDB integration has not been tested against a live AWS table. The appli
 ## AI assistance disclosure
 
 AI assistance was used for project planning, architecture guidance, code drafting, debugging, and documentation. I ran the local application, performed the available tests, reviewed the project files, and verified the SAM build. The AWS deployment and live DynamoDB integration remain unverified.
+
