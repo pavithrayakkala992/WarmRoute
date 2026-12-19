@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#10231f"><title>WarmRoute — Winter relief, coordinated</title>
+  <link rel="stylesheet" href="/static/styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar">
+    <div class="brand"><div class="brand-mark">W</div><div><strong>WarmRoute</strong><span>WINTER RELIEF NETWORK</span></div></div>
+    <div class="workspace-label">WORKSPACE</div>
+    <nav>
+      <button class="nav-item active" data-view="overview"><span class="nav-icon">▦</span> Overview</button>
+      <button class="nav-item" data-view="donations"><span class="nav-icon">＋</span> Donations</button>
+      <button class="nav-item" data-view="shelters"><span class="nav-icon">⌂</span> Shelter needs</button>
+      <button class="nav-item" data-view="dispatch"><span class="nav-icon">⇄</span> Volunteer dispatch</button>
+    </nav>
+    <div class="sidebar-bottom"><div class="live-dot"></div><span>Local demo environment</span><div class="sidebar-foot">Built for Winter Hacks 2026<br><b>Powered by AWS architecture</b></div></div>
+  </aside>
+  <main class="main">
+    <header class="topbar"><div class="crumb">Winter relief <span>/</span> <b id="crumb-label">Overview</b></div><div class="top-actions"><span class="status-pill"><i></i> SYSTEM OPERATIONAL</span><div class="avatar">PP</div></div></header>
+    <div class="content">
+      <section class="hero"><div><div class="eyebrow">A WARMER WINTER, TOGETHER</div><h1>Move warmth<br><em>where it matters.</em></h1><p>One coordinated view of donations, shelter needs and volunteer pickups — so essential winter supplies reach people who need them.</p><div class="hero-actions"><button class="btn btn-light" data-jump="dispatch">View pickup tasks <span>↗</span></button><span class="hero-note"><span class="live-dot"></span> Live operations dashboard</span></div></div><div class="hero-art"><div class="sun"></div><div class="hill hill-back"></div><div class="hill hill-front"></div><div class="shelter-icon">⌂</div><div class="snow snow-a">✳</div><div class="snow snow-b">✳</div><div class="hero-caption">LOCAL HELP. REAL IMPACT.</div></div></section>
+      <div id="notice" class="notice hidden" role="status"></div>
+      <section class="view active" id="view-overview">
+        <div class="section-heading"><div><div class="eyebrow dark">AT A GLANCE</div><h2>Relief operations</h2><p>See what is available, what is needed and what is moving.</p></div><button class="btn btn-primary" id="generate-top">✦ Generate matches</button></div>
+        <div class="stats-grid">
+          <article class="stat-card"><div class="stat-label">AVAILABLE SUPPLIES <span>◈</span></div><div class="stat-value" id="stat-stock">—</div><div class="stat-foot">Items ready for matching</div></article>
+          <article class="stat-card"><div class="stat-label">REMAINING SHELTER NEED <span>⌂</span></div><div class="stat-value" id="stat-needs">—</div><div class="stat-foot">Items still requested</div></article>
+          <article class="stat-card accent"><div class="stat-label">ITEMS DELIVERED <span>✓</span></div><div class="stat-value" id="stat-delivered">—</div><div class="stat-foot">Confirmed at shelters</div></article>
+          <article class="stat-card"><div class="stat-label">OPEN PICKUPS <span>⇄</span></div><div class="stat-value" id="stat-open">—</div><div class="stat-foot">Waiting for a volunteer</div></article>
+        </div>
+        <div class="dashboard-grid"><article class="panel"><div class="panel-head"><div><h3>Priority shelter needs</h3><p>Urgency-first view of outstanding requests</p></div><button class="text-btn" data-jump="shelters">View all →</button></div><div id="priority-list" class="list-stack"></div></article><article class="panel impact-panel"><div class="panel-head"><div><h3>Where we stand</h3><p>Current network snapshot</p></div><span class="mini-badge">LIVE</span></div><div class="impact-number" id="impact-count">—</div><div class="impact-label">items confirmed delivered</div><div class="impact-bar"><span id="impact-bar"></span></div><div class="impact-legend"><span>Delivered</span><b id="impact-percent">0%</b></div><div class="impact-callout">Every blanket, jacket and cap counts. Keep the chain moving.</div></article></div>
+      </section>
+      <section class="view" id="view-donations"><div class="section-heading"><div><div class="eyebrow dark">SUPPLY NETWORK</div><h2>Donation inventory</h2><p>Register winter essentials and see the stock available for matching.</p></div></div><div class="two-col"><article class="panel form-panel"><div class="panel-head"><div><h3>Add a donation</h3><p>Record a new collection or contribution.</p></div><span class="form-icon">＋</span></div><form id="donation-form"><label>Donor / collection point<input name="donor" placeholder="e.g. Campus collection desk" required maxlength="80"></label><div class="form-row"><label>Item type<select name="item"><option>Blankets</option><option>Jackets</option><option>Woollen caps</option><option>Gloves</option><option>Socks</option></select></label><label>Quantity<input name="quantity" type="number" min="1" max="100000" placeholder="e.g. 25" required></label></div><label>Collection location<input name="location" placeholder="e.g. Mangalagiri" required maxlength="80"></label><button class="btn btn-primary full">Add to inventory <span>→</span></button></form></article><article class="panel"><div class="panel-head"><div><h3>Available stock</h3><p>Current quantities by collection point.</p></div><span class="mini-badge">INVENTORY</span></div><div id="donation-list" class="list-stack"></div></article></div></section>
+      <section class="view" id="view-shelters"><div class="section-heading"><div><div class="eyebrow dark">COMMUNITY NEEDS</div><h2>Shelter requests</h2><p>Capture what each shelter needs and how urgently it is needed.</p></div></div><div class="two-col"><article class="panel form-panel"><div class="panel-head"><div><h3>Register a shelter need</h3><p>Describe the shortage to coordinate a response.</p></div><span class="form-icon">⌂</span></div><form id="shelter-form"><label>Shelter name<input name="name" placeholder="e.g. Sunrise Night Shelter" required maxlength="80"></label><div class="form-row"><label>Item needed<select name="item"><option>Blankets</option><option>Jackets</option><option>Woollen caps</option><option>Gloves</option><option>Socks</option></select></label><label>Quantity needed<input name="needed" type="number" min="1" max="100000" placeholder="e.g. 30" required></label></div><label>Delivery location<input name="location" placeholder="e.g. Vijayawada" required maxlength="80"></label><label>Urgency<select name="urgency"><option>Critical</option><option>High</option><option selected>Medium</option><option>Low</option></select></label><button class="btn btn-primary full">Save shelter request <span>→</span></button></form></article><article class="panel"><div class="panel-head"><div><h3>Active shelter needs</h3><p>Prioritised by urgency.</p></div><span class="mini-badge">REQUESTS</span></div><div id="shelter-list" class="list-stack"></div></article></div></section>
+      <section class="view" id="view-dispatch"><div class="section-heading"><div><div class="eyebrow dark">LAST-MILE COORDINATION</div><h2>Volunteer dispatch</h2><p>Match donations to needs, claim pickups safely and confirm delivery.</p></div><button class="btn btn-primary" id="generate-main">✦ Find matches</button></div><div class="dispatch-note"><b>How matching works</b><span>Urgency is prioritised first. Exact same-area matches receive a proximity preference. Other locations are flagged for volunteer confirmation; no road distance is invented.</span></div><div id="task-list" class="task-grid"></div></section>
+      <footer class="footer"><span>WarmRoute <b>·</b> Winter Hacks 2026</span><span>Coordinate donations. Deliver warmth.</span></footer>
+    </div>
+  </main>
+</div>
+<div class="toast" id="toast"></div>
+<script src="/static/app.js"></script>
+</body></html>

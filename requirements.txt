@@ -1,0 +1,2 @@
+# Local MVP uses only Python standard library.
+# AWS Lambda runtime provides boto3 for the AWS adapter.

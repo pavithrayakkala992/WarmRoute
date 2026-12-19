@@ -1,0 +1,8 @@
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.aws-sam/
+data/*.db
+data/*.db-shm
+data/*.db-wal
